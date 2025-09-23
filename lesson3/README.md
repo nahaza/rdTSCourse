@@ -1,12 +1,12 @@
 # I) Create new project like lesson3 (Variables, operators, decision tries)
 
-1. Run in terminal
+1. Run in terminal:
 
 ```
 npm init
 ```
 
-2. Install eslint
+2. Install eslint:
 
 ```
 npm i -D @eslint/js eslint globals eslint-plugin-unicorn @stylistic/eslint-plugin prettier
@@ -29,7 +29,7 @@ npm i
 
 and start coding
 
-4. Run lint verification
+4. Run lint verification:
 
 ```
 npm run lint
@@ -37,25 +37,25 @@ npm run lint
 
 # II) Run current project lesson3
 
-1. Go to project directory
+1. Go to project directory:
 
 ```
 cd lesson3
 ```
 
-2. Install packages: run in terminal
+2. Install packages:
 
 ```
 npm install
 ```
 
-3. Run all lesson3 files
+3. Run all lesson3 files:
 
 ```
 npm run lesson3
 ```
 
-or run particular file
+or run particular file:
 
 ```
 node src/decision-tree.js
