@@ -1,4 +1,4 @@
-Each directory is a separate project with its own setting.
+Each directory is a separate project with its own settings.
 
 1. Choose project and go to project directory, for example lesson3:
 
