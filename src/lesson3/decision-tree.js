@@ -1,6 +1,8 @@
 const number1 = 10;
 const number2 = 5;
 
+console.log('\n========= Decision making with if-else and ternary operator =========:');
+console.log('=====================================================================:');
 if (number1 > number2) {
     console.log(`${number1} is greater than ${number2}`);
 } else if (number1 === number2) {

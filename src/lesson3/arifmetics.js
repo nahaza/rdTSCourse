@@ -24,8 +24,10 @@ let postIncrement = 20;
 let preDecrement = 30;
 let postDecrement = 40;
 
-// basic arithmetic operations for same types
-// same types - numbers
+console.log('\n======================== Arithmetic operations ========================:');
+console.log('=======================================================================:');
+
+console.log('\n=== same types - numbers ===:');
 const sum = number1 + number2;
 console.log(`Sum ${number1} and ${number2} should be 15: ${sum}`);
 
@@ -44,7 +46,7 @@ console.log(`Modulus ${number1} by ${number2} should be 0: ${modulus}`);
 const exponentiation = number1 ** number2;
 console.log(`Exponentiation ${number1} to the power of ${number2} should be 100000: ${exponentiation}`);
 
-// same types - bigints
+console.log('\n=== same types - bigints ===:');
 const bigIntSum = bigInteger1 + bigInteger2;
 console.log(`BigInt Sum ${bigInteger1} and ${bigInteger2} should be 12354686100489308881: ${bigIntSum}`);
 
@@ -59,14 +61,14 @@ console.log(
 const bigIntDivision = bigInteger2 / bigInteger1;
 console.log(`BigInt Division ${bigInteger2} by ${bigInteger1} should be 1370: ${bigIntDivision}`);
 
-// same types - strings
+console.log('\n=== same types - strings ===:');
 const concatenation = str1 + str2;
 console.log(`Concatenation two strings ${str1} and ${str2} should be 'Hello, World!': ${concatenation}`);
 
 const stringSubtraction = str1 - str2;
 console.log(`String Subtraction between ${str1} and ${str2} should be NaN: ${stringSubtraction}`);
 
-// same types - booleans
+console.log('\n=== same types - booleans ===:');
 const boolSum = boolTrue + boolFalse;
 console.log(`Boolean Sum ${boolTrue} and ${boolFalse} should be 1: ${boolSum}`);
 
@@ -79,13 +81,13 @@ console.log(`Boolean Multiplication ${boolTrue} and ${boolFalse} should be 0: ${
 const boolDivision = boolTrue / boolFalse;
 console.log(`Boolean Division ${boolTrue} and ${boolFalse} should be Infinity: ${boolDivision}`);
 
-// same types - objects
+console.log('\n=== same types - objects ===:');
 const objectSum = objectValue1 + objectValue2;
 console.log(
     `Object Sum ${JSON.stringify(objectValue1)} and ${JSON.stringify(objectValue2)} should be '[object Object][object Object]': ${objectSum}`
 );
 
-// assignment operations
+console.log('\n=== assignment operations ===:');
 addAssign += number2;
 console.log(`Add and Assign 7 += 5 should be 12: ${addAssign}`);
 
@@ -98,7 +100,7 @@ console.log(`Multiply and Assign 9 *= 5 should be 45: ${multiplyAssign}`);
 divideAssign /= number2;
 console.log(`Divide and Assign 3 /= 5 should be 0.6: ${divideAssign}`);
 
-// increment and decrement operations
+console.log('\n=== increment and decrement operations ===:');
 const preIncrementResult = ++preIncrement;
 console.log(`Pre-increment ++10 should be 11: ${preIncrementResult}`);
 
@@ -111,7 +113,7 @@ console.log(`Pre-decrement --30 should be 29: ${preDecrementResult}`);
 const postDecrementResult = postDecrement--;
 console.log(`Post-decrement 40-- should be 40 (before decrement): ${postDecrementResult}, after decrement: ${postDecrement}`);
 
-// mixed type operations and contextual conversions
+console.log('\n=== mixed types operations and contextual conversions ===:');
 const mixedSumNumberAndBigInt = number1 + parseInt(bigInteger1, 10);
 console.log(`Mixed Sum number ${number1} and BigInt ${bigInteger1} should be 9007199254741000: ${mixedSumNumberAndBigInt}`);
 
@@ -170,7 +172,7 @@ console.log(`Mixed Sum NaN and number ${number1} should be NaN: ${mixedSumNaNAnd
 const mixedSumNegativeAndNumber = negativeNumber + number1;
 console.log(`Mixed Sum negative number ${negativeNumber} and number ${number1} should be 7: ${mixedSumNegativeAndNumber}`);
 
-// edge cases
+console.log('\n=== edge cases ===:');
 const infinityDivision = number1 / zero;
 console.log(`Division ${number1} by zero ${zero} should be Infinity: ${infinityDivision}`);
 

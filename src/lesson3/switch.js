@@ -3,6 +3,9 @@ const jsDay = new Date().getDay();
 const isoDay = jsDay === 0 ? 7 : jsDay;
 let dayName;
 
+console.log('\n============================ Switch logic ==============================:');
+console.log('========================================================================:');
+
 switch (str1) {
     case 'Hello, ':
         console.log('Greeting detected');
