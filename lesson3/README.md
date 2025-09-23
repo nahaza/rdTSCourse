@@ -1,4 +1,4 @@
-# I) Create new project like lesson3
+# I) Create new project like lesson3 (Variables, operators, decision tries)
 
 1. Run in terminal
 
