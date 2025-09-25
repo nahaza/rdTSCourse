@@ -1,0 +1,29 @@
+{
+    "name": "test-repo",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "lint": "eslint .",
+        "lesson3": "for file in src/*.js; do node \"$file\"; done"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ngalll/rest-repo.git"
+    },
+    "author": "Na Ha",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/ngalll/rest-repo/issues"
+    },
+    "homepage": "https://github.com/ngalll/rest-repo#readme",
+    "devDependencies": {
+        "@eslint/js": "^9.36.0",
+        "@stylistic/eslint-plugin": "^5.4.0",
+        "eslint": "^9.36.0",
+        "eslint-plugin-unicorn": "^61.0.2",
+        "globals": "^16.4.0",
+        "prettier": "^3.6.2"
+    }
+}
