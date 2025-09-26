@@ -1,5 +1,7 @@
 console.log('\n============================= Objects ============================:');
 const groupByInfo = { dancer: 'dancer', competition: 'competition', persistence: 'persistence' };
+const competitionType = { Mundial: 'Mundial', Metropolitano: 'Metropolitano' };
+
 const famousTangoDancers = {
     dancers: [
         {
@@ -37,8 +39,9 @@ const famousTangoDancers = {
                 showDancers(this.dancers);
                 break;
             case groupByInfo.competition:
-                showDancersByCompetition(this.dancers, 'Mundial');
-                showDancersByCompetition(this.dancers, 'Metropolitano');
+                Object.values(competitionType).forEach((type) => {
+                    showDancersByCompetition(this.dancers, type);
+                });
                 break;
             case groupByInfo.persistence:
                 showDancersDedication(this.dancers);
