@@ -46,6 +46,9 @@ const famousTangoDancers = {
             case groupByInfo.persistence:
                 showDancersDedication(this.dancers);
                 break;
+            default: {
+                showDancers(this.dancers);
+            }
         }
     }
 };
