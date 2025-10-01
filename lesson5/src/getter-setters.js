@@ -12,20 +12,33 @@ const famousTangoDancers = {
     get name() {
         return this._name.toLocaleUpperCase();
     },
+
     set name(value) {
         this._name = value;
     },
+
     get competitions() {
         return groupCompetitions(this._competitions);
     },
+
     set competitions(value) {
+        if (!Array.isArray(value)) {
+            console.log(`Only arrays are allowed for setting ${this.name}'s competitions`);
+            return;
+        }
         this._competitions = value;
     },
+
     get video() {
         return `Watch on YouTube: ${this._video}`;
     },
+
     set video(value) {
         this._video = value;
+    },
+
+    addCompetition(competition) {
+        this._competitions.push(competition);
     },
 
     getDancerInfo() {
@@ -33,16 +46,20 @@ const famousTangoDancers = {
     }
 };
 
+famousTangoDancers.addCompetition({ year: 2018, type: 'Metropolitano' });
+
 console.log(`Dancer: ${famousTangoDancers.name}`);
 console.log(`Competitions: ${famousTangoDancers.competitions}`);
 console.log(`Video: ${famousTangoDancers.video}`);
 console.log(`Dancer info: ${famousTangoDancers.getDancerInfo()}`);
 
-famousTangoDancers.name = 'Noelia Hurtado ';
+console.log('\nUpdates:');
+famousTangoDancers.name = 'Noelia Hurtado';
+famousTangoDancers.competitions = { year: 2006, type: 'Metropolitano' };
 famousTangoDancers.competitions = [{ year: 2006, type: 'Metropolitano' }];
 famousTangoDancers.video = 'https://www.youtube.com/watch?v=oWSugQxwpEA';
 
-console.log('\nAfter updates:');
+console.log('\nAfter full update:');
 console.log(`Dancer: ${famousTangoDancers.name}`);
 console.log(`Competitions: ${famousTangoDancers.competitions}`);
 console.log(`Video: ${famousTangoDancers.video}`);
