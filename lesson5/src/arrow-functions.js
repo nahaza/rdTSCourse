@@ -12,7 +12,8 @@ const verifyArrayArguments = (array) => {
 };
 
 const sum = (array) => {
-    if (!verifyArrayArguments(array)) return;
+    if (!verifyArrayArguments(array))
+        return;
 
     const initialValue = typeof array[0] === 'number' ? 0 : '';
     const sum = array.reduce((accumulator, currentValue) => accumulator + currentValue, initialValue);
@@ -27,7 +28,8 @@ sum(arrayNumber);
 sum(arrayMixed[9]);
 
 const sumArrayNumberElementsOnly = (array) => {
-    if (!verifyArrayArguments(array)) return;
+    if (!verifyArrayArguments(array))
+        return;
 
     const filteredArray = array.filter((item) => typeof item === 'number');
     const sum = filteredArray.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
