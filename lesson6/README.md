@@ -1,4 +1,4 @@
-# I) Create new project like lesson6 (Functions)
+# I) Create new project like lesson6 (Promises, async/await, try-catch)
 
 1. Run in terminal:
 
