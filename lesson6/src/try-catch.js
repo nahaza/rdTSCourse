@@ -20,7 +20,7 @@ class InputValidationError extends Error {
     }
 }
 
-async function getArticlesWithTwoAttempts({ url = urlWithInvalidPath1, secondUrl, attempt = 1 }) {
+async function getArticlesWithTwoAttempts({ url, secondUrl, attempt = 1 }) {
     try {
         const articles = await getArticlesList(url);
         console.log(`Articles from ${url} endpoint: ${JSON.stringify(articles)}. Attempt: ${attempt}`);
