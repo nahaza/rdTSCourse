@@ -10,7 +10,8 @@ function sum(array: (number | string)[]): number | string {
     if (array.every((item) => typeof item === 'number')) {
         elementsSum = (array as number[]).reduce((accumulator, currentValue) => accumulator + currentValue, 0);
     } else {
-        elementsSum = (array as string[]).reduce((accumulator, currentValue) => accumulator + currentValue, '');
+        const stringedArray = array.map((item) => item.toString());
+        elementsSum = (stringedArray as string[]).reduce((accumulator, currentValue) => accumulator + currentValue, '');
     }
 
     console.log(`The sum of all elements in the array is: ${elementsSum}`);
