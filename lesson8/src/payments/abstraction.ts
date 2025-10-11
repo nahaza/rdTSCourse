@@ -49,8 +49,10 @@ export class CashPayment extends PaymentMethod {
 }
 
 export class EWalletPayment extends PaymentMethod {
+    private static type = 'E-Wallet';
+
     public constructor(private walletId: string) {
-        super('E-Wallet');
+        super(EWalletPayment.type);
     }
 
     public pay(amount: number): string {
