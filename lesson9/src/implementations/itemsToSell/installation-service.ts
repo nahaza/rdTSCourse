@@ -5,7 +5,6 @@ export class InstallationService implements IService {
     public readonly type = ServiceType.Installation;
     public readonly itemToSellType = ItemToSell.Service;
     public isOnSite: boolean;
-    public amount: number;
 
     public constructor(
         public id: number,
@@ -18,7 +17,10 @@ export class InstallationService implements IService {
         this.price = price;
         this.duration = duration;
         this.isOnSite = true;
-        this.amount = this.price * this.duration;
+    }
+
+    public get amount(): number {
+        return this.price * this.duration;
     }
 
     public getInfo(): string {
