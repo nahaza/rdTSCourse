@@ -11,7 +11,20 @@ export class ServiceDelivery implements IDelivery {
         }
         throw new Error('ServiceDelivery can only be used with services');
     }
+
     public getType(): string {
         return DeliveryType.ServiceAgent;
+    }
+
+    public deliver(item: ItemToSell): void {
+        if (this.isUrgent(item)) {
+            console.log(`Urgently providing service: ${item.name} to customer!`);
+        } else {
+            console.log(`Providing service: ${item.name} to customer.`);
+        }
+    }
+
+    private isUrgent(item: ItemToSell): boolean {
+        return item.name.toLowerCase().includes('install');
     }
 }
