@@ -13,7 +13,6 @@ export interface ItemToSell {
 export interface IProduct extends ItemToSell {
     itemToSellType: ItemType.Product;
     type: ProductType;
-    warrantyPeriod: number;
     getWarrantyPeriod(): number;
 }
 

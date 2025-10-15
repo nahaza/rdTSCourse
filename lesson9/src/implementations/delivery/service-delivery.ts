@@ -1,12 +1,15 @@
-import { IService, IDelivery } from '../../interfaces/index';
-import { DeliveryType, ServiceType } from '../../enums/index';
+import { IDelivery, ItemToSell } from '../../interfaces/index';
+import { DeliveryType, ServiceType, ItemToSell as ItemToSellEnum } from '../../enums/index';
 
 export class ServiceDelivery implements IDelivery {
-    public calculate(service: IService): number {
-        if (service.type === ServiceType.Installation) {
+    public calculate(item: ItemToSell): number {
+        if ('type' in item && item.itemToSellType === ItemToSellEnum.Service && item.type === ServiceType.Installation) {
             return 100;
         }
-        return 150;
+        if ('type' in item && item.itemToSellType === ItemToSellEnum.Service) {
+            return 150;
+        }
+        throw new Error('ServiceDelivery can only be used with services');
     }
     public getType(): string {
         return DeliveryType.ServiceAgent;

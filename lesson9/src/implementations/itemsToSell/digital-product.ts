@@ -4,8 +4,7 @@ import { ItemToSell, ProductType } from '../../enums/index';
 export class DigitalProduct implements IProduct {
     public readonly type = ProductType.Digital;
     public readonly itemToSellType = ItemToSell.Product;
-    public readonly warrantyPeriod = 6;
-    public amount: number;
+    private _warrantyPeriod = 6;
 
     public constructor(
         public id: number,
@@ -15,11 +14,18 @@ export class DigitalProduct implements IProduct {
         this.id = id;
         this.name = name;
         this.price = price;
-        this.amount = this.price;
     }
 
     public getWarrantyPeriod(): number {
-        return this.warrantyPeriod;
+        return this._warrantyPeriod;
+    }
+
+    public setWarrantyPeriod(months: number): void {
+        this._warrantyPeriod = months;
+    }
+
+    public get amount(): number {
+        return this.price;
     }
 
     public getInfo(): string {
