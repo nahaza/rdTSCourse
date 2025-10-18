@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, assert } from 'vitest';
+import { expect as expectChai } from 'chai';
 import { OrderService, handleOrder } from '../src/index';
 import { ItemToSell } from '../src/interfaces/i-item-to-sell';
 import { IDelivery } from '../src/interfaces/i-delivery';
@@ -26,12 +27,12 @@ describe('OrderService basic integration tests (no spies/mocks)', () => {
     it('handleOrder runs for physical product delivered via third-party service', () => {
         const book = new PhysicalProduct(1, 'Book', 200, 1.2);
 
-        expect(() =>
+        assert.doesNotThrow(() =>
             handleOrder(
                 book as unknown as ItemToSell,
                 DeliveryFactory.create(DeliveryType.ThirdParty, { company: ThirdPartyDeliveryCompany.NovaPost })
             )
-        ).not.toThrow();
+        );
     });
 
     it('handleOrder runs for digital product delivered via Gmail', () => {
@@ -45,17 +46,17 @@ describe('OrderService basic integration tests (no spies/mocks)', () => {
     it('handleOrder runs for digital product delivered via courier car', () => {
         const giftCertificate = new DigitalProduct(2, 'E-Certificate', 100);
 
-        expect(() =>
+        expectChai(() =>
             handleOrder(
                 giftCertificate as unknown as ItemToSell,
                 DeliveryFactory.create(DeliveryType.Courier, { transport: TransportType.Car })
             )
-        ).not.toThrow();
+        ).to.not.throw();
     });
 
     it('handleOrder runs for service providing', () => {
         const install = new InstallationService(3, 'Install TV', 300, 2);
 
-        expect(() => handleOrder(install as unknown as ItemToSell, DeliveryFactory.create(DeliveryType.ServiceAgent))).not.toThrow();
+        assert.doesNotThrow(() => handleOrder(install as unknown as ItemToSell, DeliveryFactory.create(DeliveryType.ServiceAgent)));
     });
 });
