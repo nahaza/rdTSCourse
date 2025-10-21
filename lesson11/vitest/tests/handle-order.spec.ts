@@ -1,10 +1,14 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { handleOrder, OrderService } from '../src/index';
 import { PhysicalProduct } from '../src/implementations/itemsToSell';
 import { IDelivery } from '../src/interfaces/index';
 import { DeliveryType, ItemToSell } from '../src/enums/index';
 
 describe('HandleOrder test with mocked processOrder', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('HandleOrder calls OrderService.processOrder with provided item and delivery', () => {
         const processSpy = vi
             .spyOn(OrderService.prototype as unknown as { processOrder: (item: ItemToSell) => void }, 'processOrder')
