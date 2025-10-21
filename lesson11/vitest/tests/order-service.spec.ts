@@ -78,4 +78,28 @@ describe('OrderService.processOrder tests with mocked internals', () => {
         expect(deliverItemSpy).toHaveBeenCalledTimes(1);
         expect(deliverItemSpy).toBeTruthy();
     });
+
+    it('OrderService.processOrder uses mockReturnValue for delivery.calculate and calls deliverItem', () => {
+        const mockedCalculate = 15;
+
+        const delivery: IDelivery = {
+            getType: () => DeliveryType.Courier,
+            calculate: vi.fn().mockReturnValue(mockedCalculate),
+            deliver: vi.fn()
+        };
+
+        const item = new PhysicalProduct(7, 'Sketchbook', 75, 0.3);
+        const expectedTotal = (item.amount + mockedCalculate).toFixed(2);
+
+        const deliverItemSpy = vi
+            .spyOn(OrderService.prototype as unknown as { deliverItem: (item: ItemToSell, delivery: IDelivery) => void }, 'deliverItem')
+            .mockImplementation(() => undefined);
+
+        const orderService = new OrderService(delivery);
+        orderService.processOrder(item as unknown as ItemToSell);
+
+        expect(delivery.calculate).toHaveReturnedWith(mockedCalculate);
+        expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining(`Total amount: ${expectedTotal} uah.`));
+        expect(deliverItemSpy).toBeTruthy();
+    });
 });
