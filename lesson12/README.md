@@ -6,10 +6,9 @@
 npm init
 ```
 
-2. Install Typescript and Newman, ajv
+2. Install Newman, ajv
 
 ```
-npm install typescript --save-dev
 npm install -g newman
 npm i ajv
 ```
@@ -21,7 +20,6 @@ npm i
 ```
 
 and start coding
-
 
 # II) Run current project lesson12
 
@@ -37,7 +35,15 @@ cd lesson12
 npm install
 ```
 
-3. Run all lesson12 files:
+3. Run joke project https://github.com/15Dkatz/official_joke_api:
+
+```
+npm i && npm run dev
+```
+
+4. Visit localhost:3005/jokes/random or localhost:3005/jokes/ten on your browser to verify running joke project:
+
+5. Run lesson12 tests:
 
 ```
 npm test
