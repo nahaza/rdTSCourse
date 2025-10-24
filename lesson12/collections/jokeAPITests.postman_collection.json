@@ -1,0 +1,654 @@
+{
+	"info": {
+		"_postman_id": "86b8e218-77f6-4e87-84c4-97d4203b3cb1",
+		"name": "Official Joke API Tests",
+		"description": "Comprehensive test collection for the Official Joke API with 11 different test scenarios covering all endpoints and edge cases.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47208519",
+		"_collection_link": "https://gna57188-7955332.postman.co/workspace/486776b2-5a9b-445b-8f87-664dcb5267d6/collection/47208519-86b8e218-77f6-4e87-84c4-97d4203b3cb1?action=share&source=collection_link&creator=47208519"
+	},
+	"item": [
+		{
+			"name": "Test 1: /ping - Health Check",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is 'pong'\", function () {",
+							"    pm.expect(pm.response.text()).to.eql('pong');",
+							"});",
+							"",
+							"pm.test(\"Response time is less than 1000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/ping",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ping"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 2: / - Root Endpoint",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response contains usage instructions\", function () {",
+							"    const responseText = pm.response.text();",
+							"    ",
+							"    pm.expect(responseText).to.include('/random_joke');",
+							"    pm.expect(responseText).to.include('/random_ten');",
+							"    pm.expect(responseText).to.include('/jokes/random');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 3: /random_joke - Random Joke",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Joke ID is greater than 0\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    pm.expect(jsonData.id).to.be.greaterThan(0);",
+							"});",
+							"",
+							"const Ajv = require('ajv');",
+							"const ajv = new Ajv();",
+							"const schema = JSON.parse(pm.variables.get('jokeSchema'));",
+							"",
+							"pm.test(\"Response matches joke schema\", function () {",
+							"    pm.expect(ajv.validate(schema, pm.response.json())).to.be.true;",
+							"});",
+							"",
+							"pm.test(\"Save random joke ID for future tests\", function () {",
+							"    const jsonData = pm.response.json();",
+							"",
+							"    pm.expect(jsonData.id).to.be.a('number');",
+							"    pm.environment.set('jokeId', jsonData.id);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/random_joke",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"random_joke"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 4: /random_ten - Random Ten Jokes",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is valid JSON array\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"});",
+							"",
+							"pm.test(\"Response contains 10 jokes\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    pm.expect(jsonData).to.have.lengthOf(10);",
+							"});",
+							"",
+							"const Ajv = require('ajv');",
+							"const ajv = new Ajv();",
+							"const schema = JSON.parse(pm.variables.get(\"jokeSchema\"));",
+							"",
+							"pm.test(\"Each joke has required structure\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    jsonData.forEach(joke => {",
+							"        pm.expect(ajv.validate(schema, joke)).to.be.true;",
+							"    });",
+							"});",
+							"",
+							"pm.test(\"All jokes have unique IDs\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    const ids = jsonData.map(joke => joke.id);",
+							"    const uniqueIds = [...new Set(ids)];",
+							"    ",
+							"    pm.expect(ids).to.have.lengthOf(uniqueIds.length);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/random_ten",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"random_ten"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 5: /jokes/random - Random Joke Endpoint",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const Ajv = require('ajv');",
+							"const ajv = new Ajv();",
+							"const schema = JSON.parse(pm.variables.get(\"jokeSchema\"));",
+							"",
+							"pm.test(\"Response has same structure as main random endpoint\", function () {",
+							"    pm.expect(ajv.validate(schema, pm.response.json())).to.be.true;",
+							"});",
+							"",
+							"pm.test(\"Content-Type header is application/json\", function () {",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/jokes/random",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jokes",
+						"random"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 6: jokes/random/{{number} - Random N Jokes - Valid Number",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response contains exactly {{number}} jokes\", function () {",
+							"    const length = pm.variables.get(\"number\")",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"    pm.expect(jsonData).to.have.lengthOf(length);",
+							"});",
+							"",
+							"const Ajv = require('ajv');",
+							"const ajv = new Ajv();",
+							"const schema = JSON.parse(pm.variables.get(\"jokeSchema\"));",
+							"",
+							"pm.test(\"Each joke has required structure\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    jsonData.forEach(joke => {",
+							"        pm.expect(ajv.validate(schema, joke)).to.be.true;",
+							"    });",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (pm.environment.get('jokeId')) {",
+							"    pm.environment.set('number', pm.variables.get('jokeId'))",
+							"} else pm.environment.set('number', '1');"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/jokes/random/{{number}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jokes",
+						"random",
+						"{{number}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 7: /jokes/random/{{jokeId}} - Random N Jokes - Invalid Number",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response indicates invalid number\", function () {",
+							"    const responseText = pm.response.text();",
+							"    ",
+							"    pm.expect(responseText).to.include('The passed path is not a number');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/jokes/random/abc",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jokes",
+						"random",
+						"abc"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 8: /types - Get Joke Types",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is an array of types\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"    pm.expect(jsonData.length).to.be.greaterThan(0);",
+							"});",
+							"",
+							"pm.test(\"All types are strings\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    jsonData.forEach(type => {",
+							"        pm.expect(type).to.be.a('string');",
+							"        pm.expect(type.length).to.be.greaterThan(0);",
+							"    });",
+							"});",
+							"",
+							"pm.test(\"Save random joke type for subsequent tests\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    if (Array.isArray(jsonData) && jsonData.length > 0) {",
+							"        const randomIndex = Math.floor(Math.random() * jsonData.length);",
+							"        ",
+							"        pm.environment.set('jokeType', jsonData[randomIndex]);",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/types",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"types"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 9: /jokes/{{jokeType}}/random - Random Joke by Type",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const Ajv = require('ajv');",
+							"const ajv = new Ajv();",
+							"const schema = JSON.parse(pm.variables.get(\"jokeSchema\"));",
+							"",
+							"pm.test(\"Response matches joke schema\", function () {",
+							"    pm.expect(ajv.validate(schema, pm.response.json()[0])).to.be.true;",
+							"});",
+							"",
+							"pm.test(\"Joke type matches requested type\", function () {",
+							"    const jsonData = pm.response.json()[0];",
+							"    const requestedType = pm.environment.get('jokeType') || 'general';",
+							"    ",
+							"    pm.expect(jsonData.type).to.eql(requestedType);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (!pm.environment.get('jokeType')) {",
+							"    pm.environment.set('jokeType', 'general');",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/jokes/{{jokeType}}/random",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jokes",
+						"{{jokeType}}",
+						"random"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 10: /jokes/{{jokeType}}/ten - Ten Jokes by Type",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is an array\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"});",
+							"",
+							"pm.test(\"All jokes match the requested type\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    const requestedType = pm.environment.get('jokeType') || 'general';",
+							"    ",
+							"    jsonData.forEach(joke => {",
+							"        pm.expect(joke.type).to.eql(requestedType);",
+							"    });",
+							"});",
+							"",
+							"pm.test(\"Response contains up to 10 jokes\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    pm.expect(jsonData.length).to.be.at.most(10);",
+							"    pm.expect(jsonData.length).to.be.greaterThan(0);",
+							"});",
+							"",
+							"pm.test(\"Save random joke ID for future tests\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    ",
+							"    if (Array.isArray(jsonData) && jsonData.length > 0) {",
+							"        const randomIndex = Math.floor(Math.random() * jsonData.length);",
+							"        pm.environment.set('jokeId', jsonData[randomIndex].id);",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (!pm.environment.get('jokeType')) {",
+							"    pm.environment.set('jokeType', 'general');",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/jokes/{{jokeType}}/ten",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jokes",
+						"{{jokeType}}",
+						"ten"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test 11: /jokes/{{jokeId}} - Get Joke by ID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Joke ID matches requested ID\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    const requestedId = parseInt(pm.environment.get('jokeId')) || 1;",
+							"    ",
+							"    pm.expect(jsonData.id).to.eql(requestedId);",
+							"});",
+							"",
+							"pm.test(\"CORS headers are present\", function () {",
+							"    pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('*');",
+							"});",
+							"",
+							"const Ajv = require('ajv');",
+							"const ajv = new Ajv();",
+							"const schema = JSON.parse(pm.variables.get(\"jokeSchema\"));",
+							"",
+							"pm.test(\"Response matches joke schema\", function () {",
+							"    pm.expect(ajv.validate(schema, pm.response.json())).to.be.true;",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"if (!pm.environment.get('jokeId')) {",
+							"    pm.environment.set('jokeId', '1');",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/jokes/{{jokeId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jokes",
+						"{{jokeId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3005"
+		},
+		{
+			"key": "jokeSchema",
+			"value": "{\"type\":\"object\",\"required\":[\"id\",\"type\",\"setup\",\"punchline\"],\"properties\":{\"id\":{\"type\":\"number\"},\"type\":{\"type\":\"string\"},\"setup\":{\"type\":\"string\"},\"punchline\":{\"type\":\"string\"}}}"
+		}
+	]
+}
