@@ -2,9 +2,9 @@
 
 # I) Run The Cat API integration tests
 
-1. Get your API key from [The Cat API](https://thecatapi.com/signup) and 
+1. Get your API key from [The Cat API](https://thecatapi.com/signup)
 
-2. Place as CAT_API_KEY in `.env` with your actual API key to use in newman run or place as 'api-key' in collection Postman variable
+2. Place as CAT_API_KEY in file `.env` with your actual API key to use in newman run or place as 'api-key' in collection Postman variable
 
 3. Go to project directory:
 

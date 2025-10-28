@@ -5,11 +5,6 @@ build/
 
 # Environment files with secrets
 .env
-.env.local
-.env.*.local
-
-# Postman environment files with secrets  
-*-local.postman_environment.json
 
 # Test results
 results/
