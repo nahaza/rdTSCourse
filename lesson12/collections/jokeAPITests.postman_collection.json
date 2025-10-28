@@ -1,11 +1,8 @@
 {
 	"info": {
-		"_postman_id": "86b8e218-77f6-4e87-84c4-97d4203b3cb1",
 		"name": "Official Joke API Tests",
 		"description": "Comprehensive test collection for the Official Joke API with 11 different test scenarios covering all endpoints and edge cases.",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "47208519",
-		"_collection_link": "https://gna57188-7955332.postman.co/workspace/486776b2-5a9b-445b-8f87-664dcb5267d6/collection/47208519-86b8e218-77f6-4e87-84c4-97d4203b3cb1?action=share&source=collection_link&creator=47208519"
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{

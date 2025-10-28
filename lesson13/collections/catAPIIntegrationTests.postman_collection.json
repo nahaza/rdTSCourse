@@ -1,0 +1,466 @@
+{
+	"info": {
+		"name": "The Cat API - Integration Tests",
+		"description": "Integration Tests for The Cat API images, votes, and favourites endpoints.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Images - Get Random Image",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Successfully retrieved random image\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"    pm.expect(jsonData[0]).to.have.property('id');",
+							"    pm.expect(jsonData[0]).to.have.property('url');",
+							"});",
+							"",
+							"pm.test(\"Save image ID for integration tests\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    pm.environment.set('test_image_id', jsonData[0].id);",
+							"    pm.environment.set('test_image_url', jsonData[0].url);",
+							"});",
+							"",
+							"pm.test(\"Save user data for integration tests\", function () {",
+							"    pm.environment.set('sub_id', 'integration-test-' + Date.now());",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/v1/images/search?limit=1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"images",
+						"search"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Integration Test 1: Image → Vote UP",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Vote created successfully\", function () {",
+							"    pm.response.to.have.status(201);",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('id');",
+							"    pm.expect(jsonData.message).to.eql('SUCCESS');",
+							"});",
+							"",
+							"pm.test(\"Save vote ID for verification\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    pm.environment.set('vote_id', jsonData.id);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"image_id\": \"{{test_image_id}}\",\n    \"sub_id\": \"{{sub_id}}\",\n    \"value\": 2\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/v1/votes",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"votes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify Vote after Vote Up",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Vote verification successful\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Vote exists in the system\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    const voteId = pm.environment.get('vote_id');",
+							"    const imageId = pm.environment.get('test_image_id');",
+							"    ",
+							"    const targetVote = jsonData.find(vote => vote.id == voteId);",
+							"    pm.expect(targetVote).to.exist;",
+							"    pm.expect(targetVote.image_id).to.eql(imageId);",
+							"    pm.expect(targetVote.value).to.eql(2);",
+							"    ",
+							"    console.log('✓ Vote integration test passed: Image→Vote linkage verified');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/v1/votes?sub_id={{sub_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"votes"
+					],
+					"query": [
+						{
+							"key": "sub_id",
+							"value": "{{sub_id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Integration Test 4: Vote DOWN same image",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Second vote (DOWN) created successfully\", function () {",
+							"    pm.response.to.have.status(201);",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('id');",
+							"    pm.expect(jsonData.message).to.eql('SUCCESS');",
+							"});",
+							"",
+							"pm.test(\"Save second vote ID\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    pm.environment.set('vote_id', jsonData.id);",
+							"    console.log('Vote DOWN ID created:', jsonData.id);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"image_id\": \"{{test_image_id}}\",\n    \"sub_id\": \"{{sub_id}}\",\n    \"value\": -1\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/v1/votes",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"votes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Integration Test 2: Image → Add to Favourites",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Favourite created successfully\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('id');",
+							"    pm.expect(jsonData.message).to.eql('SUCCESS');",
+							"});",
+							"",
+							"pm.test(\"Save favourite ID for verification\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    pm.environment.set('favourite_id', jsonData.id);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"image_id\": \"{{test_image_id}}\",\n    \"sub_id\": \"{{sub_id}}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/v1/favourites",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"favourites"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify Favourite: Get User Favourites",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Favourites retrieved successfully\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Favourite exists and linked to correct image\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    const favouriteId = pm.environment.get('favourite_id');",
+							"    const imageId = pm.environment.get('test_image_id');",
+							"    ",
+							"    const targetFavourite = jsonData.find(fav => fav.id == favouriteId);",
+							"    pm.expect(targetFavourite).to.exist;",
+							"    pm.expect(targetFavourite.image_id).to.eql(imageId);",
+							"    pm.expect(targetFavourite.image).to.have.property('url');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/v1/favourites?sub_id={{sub_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"favourites"
+					],
+					"query": [
+						{
+							"key": "sub_id",
+							"value": "{{sub_id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cleanup - Remove Favourite",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Favourite removed successfully\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData.message).to.eql('SUCCESS');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/v1/favourites/{{favourite_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"favourites",
+						"{{favourite_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cleanup - Remove Vote",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Vote UP removed successfully\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData.message).to.eql('SUCCESS');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "{{api_key}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/v1/votes/{{vote_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v1",
+						"votes",
+						"{{vote_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					"// Ensure API key is set from global vars, environment vars, or collection vars",
+					"const apiKey = pm.globals.get('api_key') || pm.environment.get('api_key') || pm.collectionVariables.get('api_key');",
+					"if (!apiKey) {",
+					"    throw new Error('API key not set! Please set api_key as global variable, environment variable, or collection variable');",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://api.thecatapi.com"
+		}
+	]
+}
