@@ -2,9 +2,4 @@ node_modules/
 .vscode/
 .idea/
 build/
-
-# Environment files with secrets
 .env
-
-# Test results
-results/
