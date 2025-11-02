@@ -137,7 +137,7 @@ test.describe('Favourites API', () => {
             return;
         }
 
-        const response = await client.favourite.deleteFavouriteImage(favouriteId);
+        const response = await client.favourite.deleteFavouriteById(favouriteId);
         expect(response.status()).toBe(200);
 
         const body = await response.json();

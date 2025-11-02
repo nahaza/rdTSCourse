@@ -33,7 +33,7 @@ export class FavouriteApi extends BaseApi {
         return [response, favouriteResponse];
     }
 
-    public async deleteFavouriteImage(favourite_id: number): Promise<APIResponse> {
+    public async deleteFavouriteById(favourite_id: number): Promise<APIResponse> {
         if (!favourite_id) {
             throw new Error('Favourite ID is required to delete a favourite.');
         }

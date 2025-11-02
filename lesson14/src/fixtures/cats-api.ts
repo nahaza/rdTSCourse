@@ -1,5 +1,4 @@
-import { test as base } from '@playwright/test';
-import { request as newRequest } from '@playwright/test';
+import { test as base, request as newRequest } from '@playwright/test';
 import { ApiClient } from 'src/api/api-client';
 import { ApiControllers } from 'src/models/api-client.dto';
 
