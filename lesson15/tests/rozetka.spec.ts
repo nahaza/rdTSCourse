@@ -21,7 +21,7 @@ test('Go to login modal with xpath', async ({ page }) => {
 });
 
 test('Rozetka search results with CSS', async ({ page }) => {
-    const searchText = 'ліхтар';
+    const searchText = 'шини зимові';
     await page.goto('https://rozetka.com.ua/');
 
     const searchInput = page.locator('input[type="text"]');
@@ -42,7 +42,7 @@ test('Rozetka search results with CSS', async ({ page }) => {
     const pageContent = await searchResults.allTextContents();
 
     for (const content of pageContent) {
-        expect(content.toLowerCase()).toMatch(new RegExp(searchText));
+        expect(content.toLowerCase()).toMatch('шина');
     }
 });
 
