@@ -42,7 +42,7 @@ test('Rozetka search results with CSS', async ({ page }) => {
     const pageContent = await searchResults.allTextContents();
 
     for (const content of pageContent) {
-        expect(content.toLowerCase()).toMatch('шина');
+        expect(content.toLowerCase()).toMatch(/шин(а|и)/);
     }
 });
 
