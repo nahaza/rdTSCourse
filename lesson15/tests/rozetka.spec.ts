@@ -3,7 +3,8 @@ import { test, expect } from '@playwright/test';
 test('Go to login modal with xpath', async ({ page }) => {
     await page.goto('https://rozetka.com.ua/');
 
-    await page.locator('rz-goods-sections-best').isVisible();
+    const mainContent = page.locator('xpath=//*[contains(@class, "content_type_main")]');
+    await expect(mainContent).toBeVisible();
 
     const loginButton = page.locator('xpath=//*[@data-testid="header-auth-btn"]');
     await expect(loginButton).toBeVisible();
