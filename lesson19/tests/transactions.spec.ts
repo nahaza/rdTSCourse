@@ -3,10 +3,10 @@ import { test } from 'src/fixtures/fophelp.fixture';
 import { ITransactionData, TransactionTypes } from 'src/models/index';
 import { elementText } from 'src/test-data/element-text';
 
-test.describe('Transactions tests', { tag: '@smoke' }, () => {
+test.describe('User transactions tests', { tag: '@smoke' }, () => {
     test.use({ userToLoginEmail: process.env.USER_EMAIL });
 
-    test('Visibility on Expense navigation', async ({ pageManager }) => {
+    test('Elements visibility on loggedIn navigation to Expense page with no rows', async ({ pageManager }) => {
         await pageManager.expensePage.navigateToAndWaitForResponse();
 
         expect(await pageManager.expensePage.transactionAddComponent.addTransactionButton.isVisible()).toBeTruthy();
@@ -20,7 +20,7 @@ test.describe('Transactions tests', { tag: '@smoke' }, () => {
         expect(await pageManager.expensePage.table.emptyTable.isVisible()).toBeTruthy();
     });
 
-    test('Visibility on Income navigation', async ({ pageManager }) => {
+    test('Elements visibility on loggedIn navigation to Income page with no rows', async ({ pageManager }) => {
         await pageManager.incomePage.navigateToAndWaitForResponse();
 
         expect(await pageManager.incomePage.transactionAddComponent.addTransactionButton.isVisible()).toBeTruthy();
@@ -34,7 +34,7 @@ test.describe('Transactions tests', { tag: '@smoke' }, () => {
         expect(await pageManager.incomePage.table.emptyTable.isVisible()).toBeTruthy();
     });
 
-    test('Transaction income test', async ({ pageManager, helpers }) => {
+    test('Add Income transaction and verify table row on Income page', async ({ pageManager, helpers }) => {
         const transactionData = helpers.generateRandomTransaction({ type: TransactionTypes.INCOMES } as ITransactionData);
 
         await pageManager.incomePage.navigateToAndWaitForResponse();
@@ -45,7 +45,7 @@ test.describe('Transactions tests', { tag: '@smoke' }, () => {
         await pageManager.incomePage.table.verifyRowData?.(rowTable!, transactionData);
     });
 
-    test('Transaction expense test', async ({ pageManager, helpers }) => {
+    test('Add Expense transaction and verify table row on Expense page', async ({ pageManager, helpers }) => {
         const transactionData = helpers.generateRandomTransaction({ type: TransactionTypes.EXPENSES } as ITransactionData);
 
         await pageManager.expensePage.navigateToAndWaitForResponse();
