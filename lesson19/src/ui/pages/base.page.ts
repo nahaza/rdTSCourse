@@ -1,19 +1,17 @@
 import { Page } from '@playwright/test';
-import { ITransactionFilterComponent } from 'src/models/filter-interface';
-import { ITransactionTableComponent } from 'src/models/transaction-interface';
-import { HeaderComponent } from 'src/ui/components/header/login-component';
-import { NavigationComponent } from 'src/ui/components/navigation/navigation-component';
+import { ITransactionFilterComponent, ITransactionTableComponent } from 'src/models/index';
+import { HeaderComponent, NavigationComponent } from 'src/ui/components/index';
 
-export class BasePage {
+export class BasePage<F extends ITransactionFilterComponent, T extends ITransactionTableComponent> {
     public header: HeaderComponent;
     public navigation: NavigationComponent;
-    public filter: ITransactionFilterComponent;
-    public table: ITransactionTableComponent;
+    public filter: F;
+    public table: T;
 
     public constructor(
         public page: Page,
-        filterComponent: ITransactionFilterComponent,
-        tableComponent: ITransactionTableComponent
+        filterComponent: F,
+        tableComponent: T
     ) {
         this.page = page;
         this.header = new HeaderComponent(page);

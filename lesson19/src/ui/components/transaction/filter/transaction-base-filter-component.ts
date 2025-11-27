@@ -1,7 +1,6 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { ITransactionFilterComponent } from 'src/models/filter-interface';
 
-export class TransactionFilterComponent implements ITransactionFilterComponent {
+export class TransactionFilterComponent {
     public constructor(protected page: Page) {}
 
     public get filterContainer(): Locator {
@@ -31,14 +30,6 @@ export class TransactionFilterComponent implements ITransactionFilterComponent {
     public get filterMonth(): Locator {
         return this.page.locator('.month-filter');
     }
-
-    // public get filterGroup(): Locator {
-    //     return this.page.locator('.grouping-filter');
-    // }
-
-    // public get legendTable(): Locator {
-    //     return this.page.locator('.table-legend');
-    // }
 
     public async validateTransactionFilterVisibility(): Promise<void> {
         expect(await this.filterContainer.isVisible()).toBeTruthy();

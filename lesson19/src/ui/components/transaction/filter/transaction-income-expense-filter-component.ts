@@ -1,11 +1,7 @@
 import { Locator, expect } from '@playwright/test';
 import { TransactionFilterComponent } from './transaction-base-filter-component';
-import { ITransactionIncomeExpenseFilterComponent } from 'src/models/filter-interface';
 
-export class TransactionIncomeExpenseFilterComponent
-    extends TransactionFilterComponent
-    implements ITransactionIncomeExpenseFilterComponent
-{
+export class TransactionIncomeExpenseFilterComponent extends TransactionFilterComponent {
     public get currencyTotal(): Locator {
         return this.page.locator('.currency-total');
     }

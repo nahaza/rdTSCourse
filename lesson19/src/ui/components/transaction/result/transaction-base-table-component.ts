@@ -1,7 +1,6 @@
 import { Locator, Page } from '@playwright/test';
-import { ITransactionTableComponent } from 'src/models/transaction-interface';
 
-export class TransactionTableComponent implements ITransactionTableComponent {
+export class TransactionTableComponent {
     public constructor(protected page: Page) {}
 
     public get emptyTable(): Locator {
@@ -10,9 +9,5 @@ export class TransactionTableComponent implements ITransactionTableComponent {
 
     public get date(): Locator {
         return this.page.locator('.date-cell');
-    }
-
-    public get lastRowWithCurrentDate(): Locator {
-        return this.page.locator('.table-wrapper [class*="table"] tbody tr:first-child');
     }
 }

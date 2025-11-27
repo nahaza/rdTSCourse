@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import { PageManager } from '../ui/pages/page-manager.page';
 import { LoginComponent } from '../ui/components/header/login-component';
-import { Helpers } from '../../helpers/helpers';
+import { Helpers } from '../helpers/helpers';
 
 interface PageFixture {
     pageManager: PageManager;

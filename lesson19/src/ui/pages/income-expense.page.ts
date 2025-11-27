@@ -1,11 +1,13 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
-import { TransactionIncomeExpenseFilterComponent } from 'src/ui/components/transaction/filter/transaction-income-expense-filter-component';
-import { TransactionAddComponent } from '../components/transaction/add/transaction-add-component';
-import { ITransactionData, TransactionTypes } from 'src/models/transaction-interface';
-import { TransactionIncomeExpenseTableComponent } from '../components/transaction/result/incomeExpense/transaction-income-expense-table-component';
+import {
+    TransactionIncomeExpenseFilterComponent,
+    TransactionAddComponent,
+    TransactionIncomeExpenseTableComponent
+} from 'src/ui/components/index';
+import { ITransactionData, TransactionTypes } from 'src/models/index';
 
-export class IncomeExpensePage extends BasePage {
+export class IncomeExpensePage extends BasePage<TransactionIncomeExpenseFilterComponent, TransactionIncomeExpenseTableComponent> {
     public transactionAddComponent: TransactionAddComponent = new TransactionAddComponent(this.page);
     public type: TransactionTypes;
 
