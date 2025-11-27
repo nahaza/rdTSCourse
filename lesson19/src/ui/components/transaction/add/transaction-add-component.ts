@@ -1,5 +1,5 @@
 import { expect, Locator, Page, Response } from '@playwright/test';
-import { TransactionTypes } from 'src/models/page-type';
+import { ITransactionData, TransactionTypes } from 'src/models/transaction-interface';
 
 export class TransactionAddComponent {
     public constructor(private page: Page) {}
@@ -29,11 +29,11 @@ export class TransactionAddComponent {
         return response;
     }
 
-    public async addTransaction(amount: string, comment: string, transactionType: TransactionTypes): Promise<void> {
+    public async addTransaction(data: ITransactionData): Promise<void> {
         await this.addTransactionButton.click();
         expect(await this.amountInput.isVisible()).toBeTruthy();
-        await this.amountInput.fill(amount);
-        await this.commentInput.fill(comment);
-        await this.submitTransactionAndWaitForResponse(transactionType);
+        await this.amountInput.fill(data.amount!.toLocaleString());
+        await this.commentInput.fill(data.comment!);
+        await this.submitTransactionAndWaitForResponse(data.type!);
     }
 }

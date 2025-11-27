@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 import { IncomeExpensePage } from './income-expense.page';
 import { TaxPage } from './tax.page';
 import { ReportPage } from './report.page';
-import { TransactionTypes } from 'src/models/page-type';
+import { TransactionTypes } from 'src/models/transaction-interface';
 
 export class PageManager {
     public incomePage: IncomeExpensePage;

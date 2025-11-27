@@ -1,7 +1,7 @@
 import { Locator, Page } from '@playwright/test';
-import { ITransactionTableComponent } from 'src/models/transaction-table-interface';
+import { ITransactionTableComponent } from 'src/models/transaction-interface';
 
-export class TransactionTableComponent implements ITransactionTableComponent{
+export class TransactionTableComponent implements ITransactionTableComponent {
     public constructor(protected page: Page) {}
 
     public get emptyTable(): Locator {

@@ -1,6 +1,6 @@
 import { Locator, expect } from '@playwright/test';
 import { TransactionFilterComponent } from './transaction-base-filter-component';
-import { ITransactionTaxReportFilterComponent } from 'src/models/transaction-filter-interface';
+import { ITransactionTaxReportFilterComponent } from 'src/models/filter-interface';
 
 export class TransactionTaxReportFilterComponent extends TransactionFilterComponent implements ITransactionTaxReportFilterComponent {
     public get incomeTotal(): Locator {

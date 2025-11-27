@@ -2,20 +2,15 @@ import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { TransactionIncomeExpenseFilterComponent } from 'src/ui/components/transaction/filter/transaction-income-expense-filter-component';
 import { TransactionAddComponent } from '../components/transaction/add/transaction-add-component';
-import { TransactionTypes } from 'src/models/page-type';
+import { ITransactionData, TransactionTypes } from 'src/models/transaction-interface';
 import { TransactionIncomeExpenseTableComponent } from '../components/transaction/result/incomeExpense/transaction-income-expense-table-component';
-
 
 export class IncomeExpensePage extends BasePage {
     public transactionAddComponent: TransactionAddComponent = new TransactionAddComponent(this.page);
     public type: TransactionTypes;
 
     public constructor(page: Page, type: TransactionTypes) {
-        super(
-            page,
-            new TransactionIncomeExpenseFilterComponent(page),
-            new TransactionIncomeExpenseTableComponent(page)
-        );
+        super(page, new TransactionIncomeExpenseFilterComponent(page), new TransactionIncomeExpenseTableComponent(page));
         this.type = type;
     }
 
@@ -30,7 +25,7 @@ export class IncomeExpensePage extends BasePage {
         ]);
     }
 
-    public async addTransaction(amount: string, description: string, type: TransactionTypes): Promise<void> {
-        await this.transactionAddComponent.addTransaction(amount, description, type);
+    public async addTransaction(data: ITransactionData): Promise<void> {
+        await this.transactionAddComponent.addTransaction(data);
     }
 }

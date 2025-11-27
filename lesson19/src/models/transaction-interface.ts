@@ -4,11 +4,10 @@ import { Locator } from '@playwright/test';
 export interface ITransactionData {
     date?: string;
     amount: number | string;
-    comment?: string;
-    type?: string;
-    category?: string;
     currency?: string;
     cash?: string;
+    comment?: string;
+    type?: TransactionTypes;
 }
 
 // Income/Expense Table Component Interface
@@ -19,13 +18,13 @@ export interface ITransactionTableComponent {
     get lastRowWithCurrentDate(): Locator;
 
     // Income/Expense specific properties
-    amount?: Locator;
-    currency?: Locator;
-    cash?: Locator;
-    comment?: Locator;
-    actions?: Locator;
-    modifyButton?: Locator;
-    deleteButton?: Locator;
+    // amount?(): Locator;
+    // currency?(): Locator;
+    // cash?(): Locator;
+    // comment?(): Locator;
+    // actions?(): Locator;
+    // modifyButton?(): Locator;
+    // deleteButton?(): Locator;
 
     // Tax Report Base properties
     income?: Locator;
@@ -55,7 +54,12 @@ export interface ITransactionTableComponent {
     paidCount?: Locator;
 
     // Methods
-    verifyRowData?(dataFilter: unknown): Promise<void>;
+    verifyRowData?(locator: Locator, dataFilter: ITransactionData): Promise<void>;
 
     getRowData?(dataFilter: ITransactionData): Locator;
+}
+
+export enum TransactionTypes {
+    INCOMES = 'incomes',
+    EXPENSES = 'expenses'
 }

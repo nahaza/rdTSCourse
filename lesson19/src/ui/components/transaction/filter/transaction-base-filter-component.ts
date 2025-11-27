@@ -1,5 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { ITransactionFilterComponent } from 'src/models/transaction-filter-interface';
+import { ITransactionFilterComponent } from 'src/models/filter-interface';
 
 export class TransactionFilterComponent implements ITransactionFilterComponent {
     public constructor(protected page: Page) {}
