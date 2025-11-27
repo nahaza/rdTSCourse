@@ -1,9 +1,9 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
-import { TransactionTableComponent, TransactionTaxReportFilterComponent } from 'src/ui/components/index';
+import { TransactionReportTableComponent, TransactionTaxReportFilterComponent } from 'src/ui/components/index';
 
-export class ReportPage extends BasePage<TransactionTaxReportFilterComponent, TransactionTableComponent> {
+export class ReportPage extends BasePage<TransactionTaxReportFilterComponent, TransactionReportTableComponent> {
     public constructor(page: Page) {
-        super(page, new TransactionTaxReportFilterComponent(page), new TransactionTableComponent(page));
+        super(page, new TransactionTaxReportFilterComponent(page), new TransactionReportTableComponent(page));
     }
 }
