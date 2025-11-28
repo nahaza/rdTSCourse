@@ -32,11 +32,11 @@ export class TransactionFilterComponent {
     }
 
     public async validateTransactionFilterVisibility(): Promise<void> {
-        expect(await this.filterContainer.isVisible()).toBeTruthy();
-        expect(await this.resultsCount.isVisible()).toBeTruthy();
-        expect(await this.summaryLabel.isVisible()).toBeTruthy();
-        expect(await this.summaryAmount.isVisible()).toBeTruthy();
-        expect(await this.filterYear.isVisible()).toBeTruthy();
-        expect(await this.filterMonth.isVisible()).toBeTruthy();
+        await expect(this.filterContainer).toBeVisible();
+        await expect(this.resultsCount).toBeVisible();
+        await expect(this.summaryLabel).toBeVisible();
+        await expect(this.summaryAmount).toBeVisible();
+        await expect(this.filterYear).toBeVisible();
+        await expect(this.filterMonth).toBeVisible();
     }
 }

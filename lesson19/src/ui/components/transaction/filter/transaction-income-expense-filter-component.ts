@@ -16,7 +16,7 @@ export class TransactionIncomeExpenseFilterComponent extends TransactionFilterCo
 
     public async validateTransactionFilterVisibility(): Promise<void> {
         await super.validateTransactionFilterVisibility();
-        expect(await this.filterGroup.isVisible()).toBeTruthy();
-        expect(await this.addTransactionButton.isVisible()).toBeTruthy();
+        await expect(this.filterGroup).toBeVisible();
+        await expect(this.addTransactionButton).toBeVisible();
     }
 }

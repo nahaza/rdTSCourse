@@ -38,7 +38,7 @@ export class LoginComponent {
         await this.password.fill(password);
         await this.submitAndWaitForResponse();
 
-        expect(await this.userInfo.isVisible()).toBeTruthy();
+        await expect(this.userInfo).toBeVisible();
     }
 
     public get welcomeTitle(): Locator {

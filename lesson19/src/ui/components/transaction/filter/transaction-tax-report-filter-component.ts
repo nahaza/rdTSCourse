@@ -20,6 +20,6 @@ export class TransactionTaxReportFilterComponent extends TransactionFilterCompon
 
     public async validateTransactionFilterVisibility(): Promise<void> {
         await super.validateTransactionFilterVisibility();
-        expect(await this.legendTable.isVisible()).toBeTruthy();
+        await expect(this.legendTable).toBeVisible();
     }
 }
