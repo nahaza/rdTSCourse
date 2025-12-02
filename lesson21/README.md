@@ -6,10 +6,11 @@
 npm init
 ```
 
-2. Install Playwright with browsers
+2. Install Playwright with browsers and dotenv
 
 ```
 npm init playwright@latest
+npm install dotenv
 ```
 
 3. Install eslint:
@@ -27,7 +28,7 @@ npm i -D typescript ts-node eslint typescript-eslint @eslint/js @typescript-esli
 }
 ```
 
-5. Install ReportPortal agent:
+5. Install ReportPortal agent and add RP_API_KEY as process.env:
 
 ```
 npm i -D @reportportal/agent-js-playwright
