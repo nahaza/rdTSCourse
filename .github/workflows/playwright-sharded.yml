@@ -91,35 +91,6 @@ jobs:
         if: steps.tests.outcome == 'failure'
         run: exit 1
 
-      - uses: daun/playwright-report-summary@v3
-        if: always()
-        with:
-          report-file: ${{ env.WORK_DIR }}/test-results/test-results.json
-          report-tag: 'Test Results Summary'
-          job-summary: true
-          create-comment: true
-
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: upload-test-results-${{ matrix.shardIndex }}-${{ github.run_id }}-${{ github.job }}
-          path: ${{ env.WORK_DIR }}/test-results
-          retention-days: 30
-
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: upload-playwright-report-${{ matrix.shardIndex }}-${{ github.run_id }}-${{ github.job }}
-          path: ${{ env.WORK_DIR }}/playwright-report/
-          retention-days: 30
-
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: upload-mochawesome-report-${{ matrix.shardIndex }}-${{ github.run_id }}-${{ github.job }}
-          path: ${{ env.WORK_DIR }}/mochawesome-report
-          retention-days: 30
-
   report:
     name: Generate Test Reports
     runs-on: ubuntu-latest
