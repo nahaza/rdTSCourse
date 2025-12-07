@@ -1,7 +1,7 @@
 name: PlaywrightTests_Lesson22
 on:
   push:
-    branches: [main, master, lesson22]
+    branches: [main, master, hw22/ci-cd]
   pull_request:
     branches: [main]
     workflow_dispatch:
