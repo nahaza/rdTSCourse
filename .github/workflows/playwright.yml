@@ -1,0 +1,68 @@
+name: PlaywrightTests_Lesson22
+on:
+  push:
+    branches: [main, master, lesson22]
+  pull_request:
+    branches: [main]
+    workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: write
+  pull-requests: write
+  actions: read
+  pages: write
+  id-token: write
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    env:
+      WORK_DIR: ./lesson22
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ${{ env.WORK_DIR }}
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+        working-directory: ${{ env.WORK_DIR }}
+
+      - name: Run Playwright tests
+        run: npm run test
+        working-directory: ${{ env.WORK_DIR }}
+
+      - uses: daun/playwright-report-summary@v3
+        if: always()
+        with:
+          report-file: ${{ env.WORK_DIR }}/test-results/test-results.json
+          report-tag: 'Test Results Summary'
+          job-summary: true
+          comment-on-pr: true
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: upload test-results
+          path: ${{ env.WORK_DIR }}/test-results
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: upload playwright-report
+          path: ${{ env.WORK_DIR }}/playwright-report/
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: upload mochawesome-report
+          path: ${{ env.WORK_DIR }}/mochawesome-report
+          retention-days: 30
