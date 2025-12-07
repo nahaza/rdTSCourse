@@ -16,7 +16,7 @@ export default defineConfig({
         ['blob'],
         ['html'],
         ['pwmochawesome', { charts: true, reportTitle: 'Automation Report', reportFilename: 'automation-report' }],
-        ['json', { outputFile: 'test-results/test-results.json' }]
+        ['json', { outputFile: './test-results/test-results.json' }]
     ],
     use: {
         trace: 'on-first-retry',
