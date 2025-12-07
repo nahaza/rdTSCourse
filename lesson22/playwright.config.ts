@@ -13,7 +13,12 @@ export default defineConfig({
     workers: '70%',
     reporter: [['list'], ['html'], ['pwmochawesome'], ['json', { outputFile: 'test-results/test-results.json' }]],
     use: {
-        trace: 'on-first-retry'
+        trace: 'on-first-retry',
+        screenshot: 'only-on-failure',
+        video: {
+            mode: 'retain-on-failure',
+            size: { width: 1680, height: 900 }
+        }
     },
 
     /* Configure projects for major browsers */
