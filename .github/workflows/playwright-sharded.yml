@@ -164,7 +164,6 @@ jobs:
 
             ### 📊 Reports
             - Playwright Report: Download the \`playwright-html-report\` artifact
-            - Allure Reports: Download artifacts for detailed analysis
 
             ### 📝 Summary
             - **Run Number:** ${{ github.run_number }}
