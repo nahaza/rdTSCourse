@@ -4,7 +4,7 @@ on:
     branches: [main, master, hw22/ci-cd]
   pull_request:
     branches: [main]
-    workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: write
