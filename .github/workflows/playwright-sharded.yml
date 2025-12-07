@@ -130,6 +130,18 @@ jobs:
           path: ${{ env.WORK_DIR }}/playwright-report/
           retention-days: 30
 
+      - name: Merge blob reports into Mochawesome Report
+        run: npx playwright merge-reports --reporter pwmochawesome ./all-blob-reports
+        working-directory: ${{ env.WORK_DIR }}
+
+      - name: Upload merged Mochawesome report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochawesome-report-merged
+          path: ${{ env.WORK_DIR }}/mochawesome-report/
+          retention-days: 30
+
       - name: Merge blob reports into JSON
         run: npx playwright merge-reports --reporter json ./all-blob-reports > test-results.json
         working-directory: ${{ env.WORK_DIR }}
