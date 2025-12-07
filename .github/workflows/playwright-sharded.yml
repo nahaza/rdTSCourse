@@ -1,7 +1,5 @@
 name: PlaywrightTests_Lesson22_Sharded
 on:
-  push:
-    branches: [main, hw22/ci-cd]
   pull_request:
     branches: [main]
   workflow_dispatch:
