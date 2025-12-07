@@ -9,9 +9,15 @@ export default defineConfig({
     testDir: './tests',
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
-    retries: process.env.CI ? 2 : 0,
-    workers: '70%',
-    reporter: [['list'], ['html'], ['pwmochawesome'], ['json', { outputFile: 'test-results/test-results.json' }]],
+    retries: process.env.CI ? 1 : 0,
+    workers: process.env.CI ? '50%' : 1,
+    reporter: [
+        ['list'],
+        ['blob'],
+        ['html'],
+        ['pwmochawesome', { charts: true, reportTitle: 'Automation Report', reportFilename: 'automation-report' }],
+        ['json', { outputFile: 'test-results/test-results.json' }]
+    ],
     use: {
         trace: 'on-first-retry',
         screenshot: 'only-on-failure',

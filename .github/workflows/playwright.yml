@@ -1,7 +1,7 @@
 name: PlaywrightTests_Lesson22
 on:
   push:
-    branches: [main, master, hw22/ci-cd]
+    branches: [main, hw22/ci-cd]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -44,7 +44,7 @@ jobs:
           report-file: ${{ env.WORK_DIR }}/test-results/test-results.json
           report-tag: 'Test Results Summary'
           job-summary: true
-          comment-on-pr: true
+          create-comment: true
 
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
