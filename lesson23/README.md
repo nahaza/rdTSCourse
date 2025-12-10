@@ -46,5 +46,5 @@ npx eslint .
 # II) Run tests via docker compose up:
 
 ```
-cd lesson23 && docker compose up --build
+cd lesson23 && docker compose up --build --abort-on-container-exit
 ```
