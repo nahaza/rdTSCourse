@@ -26,8 +26,6 @@ services:
     environment:
       - CI=true
       - BASE_URL=http://app:3000
-      - NODE_TLS_REJECT_UNAUTHORIZED=0
-      - PLAYWRIGHT_CHROMIUM_USE_HEADLESS_NEW=1
     volumes:
       - ./playwright-report:/tests/playwright-report
       - ./test-results:/tests/test-results
