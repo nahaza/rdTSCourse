@@ -37,14 +37,14 @@ npm i
 
 and start coding
 
-6. Run lint verification:
+5. Run lint verification:
 
 ```
 npx eslint .
 ```
 
-# II) Run tests:
+# II) Run tests via docker compose up:
 
 ```
-npm test
+cd lesson23 && docker compose up --build
 ```
